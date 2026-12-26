@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruitshub/core/helper/functions/on_generate_routes.dart';
 import 'package:fruitshub/features/splash/presentation/view/splash_view.dart';
 
 void main() {
@@ -11,7 +12,8 @@ class FruitsHub extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: SplashView(),
+      onGenerateRoute: onGenerateRoute,
+      initialRoute: SplashView.routeName,
     );
   }
 }
