@@ -14,8 +14,8 @@ class _SplashViewBodyState extends State<SplashViewBody> {
 
   @override
   void initState() {
-    executeNavigation();
     super.initState();
+    executeNavigation();
   }
   @override
   Widget build(BuildContext context) {
@@ -32,8 +32,8 @@ class _SplashViewBodyState extends State<SplashViewBody> {
     );
   }
 
-  void executeNavigation() {
-    Future.delayed(const Duration(seconds: 3));
+  void executeNavigation()async {
+   await Future.delayed(const Duration(seconds: 3));
     Navigator.pushReplacementNamed(context, OnBoardingView.routeName);
   }
 }
