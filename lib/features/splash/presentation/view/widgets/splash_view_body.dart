@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:fruitshub/core/utils/app_images.dart';
+import 'package:fruitshub/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:svg_flutter/svg.dart';
 
-class SplashViewBody extends StatelessWidget {
+class SplashViewBody extends StatefulWidget {
   const new({super.key});
 
+  @override
+  State<SplashViewBody> createState() => _SplashViewBodyState();
+}
+
+class _SplashViewBodyState extends State<SplashViewBody> {
+
+  @override
+  void initState() {
+    executeNavigation();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -18,5 +30,10 @@ class SplashViewBody extends StatelessWidget {
         SvgPicture.asset(Assets.assetsImagesSplashBottom, fit: BoxFit.fill),
       ],
     );
+  }
+
+  void executeNavigation() {
+    Future.delayed(const Duration(seconds: 3));
+    Navigator.pushReplacementNamed(context, OnBoardingView.routeName);
   }
 }
