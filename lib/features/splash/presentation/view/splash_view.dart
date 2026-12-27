@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruitshub/features/splash/presentation/view/widgets/splash_view_body.dart';
 
 class SplashView extends StatelessWidget {
   const new({super.key});
@@ -6,6 +7,8 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    return const Scaffold(
+      body: SplashViewBody(),
+    );
   }
 }
