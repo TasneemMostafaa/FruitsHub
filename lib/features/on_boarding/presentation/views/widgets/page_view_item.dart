@@ -22,7 +22,14 @@ class PageViewItem extends StatelessWidget {
               )
             ],
           ),
-        )
+        ), 
+        const SizedBox(height: 48,),
+        title,
+        SizedBox(height: 24,),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: Text(subtitle, textAlign: TextAlign.center,),
+        ),
       ],
     );
   }
