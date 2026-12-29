@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruitshub/constants.dart';
 import 'package:svg_flutter/svg.dart';
 
 class PageViewItem extends StatelessWidget {
@@ -27,7 +28,7 @@ class PageViewItem extends StatelessWidget {
         title,
         SizedBox(height: 24,),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
           child: Text(subtitle, textAlign: TextAlign.center,),
         ),
       ],
