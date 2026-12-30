@@ -3,9 +3,11 @@ import 'package:fruitshub/constants.dart';
 import 'package:svg_flutter/svg.dart';
 
 class PageViewItem extends StatelessWidget {
-  const new({super.key, required this.image, required this.backgroundImage, required this.subtitle, required this.title});
+  const new({super.key, required this.image, required this.backgroundImage, required this.subtitle, required this.title
+  , required this.isVisible});
   final String image, backgroundImage, subtitle;
   final Widget title;
+  final bool isVisible;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -17,9 +19,12 @@ class PageViewItem extends StatelessWidget {
             children: [
               Positioned.fill(child: SvgPicture.asset(backgroundImage, fit: BoxFit.fill,)),
               Positioned(bottom: 0, left: 50,child: SvgPicture.asset(image)),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: const Text("تخط"),
+              Visibility(
+                visible: isVisible,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Text("تخط"),
+                ),
               )
             ],
           ),
