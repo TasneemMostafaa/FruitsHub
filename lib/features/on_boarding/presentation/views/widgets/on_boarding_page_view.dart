@@ -9,6 +9,7 @@ class OnBoardingPageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageView(
+      controller: pageController,
       children: [
         PageViewItem(
           isVisible: (pageController.hasClients?(pageController.page!.round()):0) == 0,
@@ -35,7 +36,7 @@ class OnBoardingPageView extends StatelessWidget {
         ),
 
         PageViewItem(
-          isVisible: (pageController.hasClients?(pageController.page!.round()):0) != 0,
+          isVisible: (pageController.hasClients?(pageController.page!.round()):0) != 1,
           image: Assets.assetsImagesPageViewItem2Image,
           backgroundImage: Assets.assetsImagesPageViewItem2BackgroundImage,
           subtitle: "نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية.",

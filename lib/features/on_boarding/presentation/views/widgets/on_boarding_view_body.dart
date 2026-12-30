@@ -14,44 +14,53 @@ class OnBoardingViewBody extends StatefulWidget {
 class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
   late PageController pageController;
   var currentPage = 0;
-  
 
   @override
   void initState() {
     super.initState();
-    pageController: pageController;
-    pageController.addListener((){
+    pageController= PageController();
+    pageController.addListener(() {
       currentPage = pageController.page!.round();
+      setState(() {
+        
+      });
     });
   }
 
- @override
+  @override
   void dispose() {
     super.dispose();
     pageController.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: OnBoardingPageView(
-          pageController: pageController,
-        )),
-        DotsIndicator(dotsCount: 2,
-        decorator: DotsDecorator(
-          activeColor: AppColors.primaryColor,
-          color: AppColors.primaryColor.withValues(alpha: 0.5),
+        Expanded(child: OnBoardingPageView(pageController: pageController)),
+        DotsIndicator(
+          dotsCount: 2,
+          
+          decorator: DotsDecorator(
+            activeColor: AppColors.primaryColor,
+            color: currentPage == 1
+                ? AppColors.primaryColor
+                : AppColors.primaryColor.withValues(alpha: 0.5),
+          ),
         ),
+        SizedBox(height: 29),
+        Visibility(
+          visible: currentPage == 1 ? true : false,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: CustomButton(onPressed: () {}, text: "ابدأ الآن"),
+          ),
         ),
-        SizedBox(
-          height: 29,
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: CustomButton(onPressed: (){}, text: "ابدأ الآن"),
-        ),
-        SizedBox(height: 43,),
+        SizedBox(height: 43),
       ],
     );
   }
