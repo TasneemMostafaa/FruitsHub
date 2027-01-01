@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:fruitshub/core/utils/app_colors.dart';
 import 'package:fruitshub/core/utils/app_images.dart';
+import 'package:fruitshub/core/utils/app_styles.dart';
 import 'package:fruitshub/features/on_boarding/presentation/views/widgets/page_view_item.dart';
 
 class OnBoardingPageView extends StatelessWidget {
@@ -21,16 +23,13 @@ class OnBoardingPageView extends StatelessWidget {
             children: [
               Text(
                 " مرحبًا بك في",
-                style: TextStyle(
-                  color: Color(0xFF0C0D0D),
-                  fontSize: 23,
-                  fontFamily: 'Cairo',
-                  fontWeight: FontWeight.w700,
-                  height: 0,
+                style: 
+                  AppStyles.bold23,
+                  
                 ),
-              ),
-              Text(" HUB"),
-              Text("Fruit"),
+              
+              Text(" HUB", style: AppStyles.bold23.copyWith(color: AppColors.secondaryColor),),
+              Text("Fruit", style: AppStyles.bold23.copyWith(color: AppColors.primaryColor)),
             ],
           ),
         ),

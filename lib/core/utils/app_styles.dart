@@ -58,6 +58,11 @@ abstract class AppStyles {
     fontSize: 22,
   );
 
+  static const TextStyle bold23 = TextStyle(
+    fontWeight: FontWeight.bold,
+    fontSize: 23,
+  );
+
   static const TextStyle regular26 = TextStyle(
     fontWeight: FontWeight.normal,
     fontSize: 26,

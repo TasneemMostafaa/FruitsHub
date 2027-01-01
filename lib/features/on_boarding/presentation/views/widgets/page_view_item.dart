@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fruitshub/constants.dart';
+import 'package:fruitshub/core/utils/app_styles.dart';
 import 'package:svg_flutter/svg.dart';
 
 class PageViewItem extends StatelessWidget {
@@ -23,7 +24,7 @@ class PageViewItem extends StatelessWidget {
                 visible: isVisible,
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Text("تخط"),
+                  child: Text("تخط", style: AppStyles.regular13.copyWith(color: Color(0xFF949D9E)),),
                 ),
               )
             ],
@@ -33,8 +34,8 @@ class PageViewItem extends StatelessWidget {
         title,
         SizedBox(height: 24,),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-          child: Text(subtitle, textAlign: TextAlign.center,),
+          padding: const EdgeInsets.symmetric(horizontal: 37),
+          child: Text(subtitle,style: AppStyles.semiBold13.copyWith(color: Color(0xFF4E5456)), textAlign: TextAlign.center,),
         ),
       ],
     );
