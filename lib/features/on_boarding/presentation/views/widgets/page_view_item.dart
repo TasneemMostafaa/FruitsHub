@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fruitshub/constants.dart';
 import 'package:fruitshub/core/utils/app_styles.dart';
+import 'package:fruitshub/features/auth/presentation/views/login_view.dart';
 import 'package:svg_flutter/svg.dart';
 
 class PageViewItem extends StatelessWidget {
@@ -22,9 +23,14 @@ class PageViewItem extends StatelessWidget {
               Positioned(bottom: 0, left: 50,child: SvgPicture.asset(image)),
               Visibility(
                 visible: isVisible,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text("تخط", style: AppStyles.regular13.copyWith(color: Color(0xFF949D9E)),),
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pushReplacementNamed(LoginView.routeName);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text("تخط", style: AppStyles.regular13.copyWith(color: Color(0xFF949D9E)),),
+                  ),
                 ),
               )
             ],
